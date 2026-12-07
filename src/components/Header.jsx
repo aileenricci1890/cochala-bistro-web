@@ -12,6 +12,8 @@ const navigation = [
   ['ubicaciones', 'Ubicaciones'],
 ]
 
+const appBase = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 export default function Header({ activeSection }) {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -50,6 +52,7 @@ export default function Header({ activeSection }) {
               {label}
             </a>
           ))}
+          <a className="nav-link" href={`${appBase}/mis-pedidos`} onClick={closeMenu}>Mis pedidos</a>
         </nav>
 
         <a className="nav-order" href="#ubicaciones" onClick={closeMenu}>Pedir ahora</a>
