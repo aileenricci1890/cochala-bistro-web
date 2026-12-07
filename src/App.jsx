@@ -447,7 +447,7 @@ function App() {
       <main>
         {route === '/gestion' || route === '/mis-pedidos' ? <CustomerPortal onBack={() => navigate('/')} /> : !(route in routeSections) ? <RouteNotFound onHome={() => navigate('/')} /> : <>
         {catalogError && <p className="catalog-notice" role={isSupabaseConfigured ? 'alert' : 'status'}>{catalogError}</p>}
-        {!catalogReady && isSupabaseConfigured && !catalogError && <p className="catalog-notice" role="status">Conectando con el catálogo remoto…</p>}
+        {!catalogReady && isSupabaseConfigured && !catalogError && <p className="catalog-notice catalog-loading" role="status">Conectando con el catálogo remoto…</p>}
         <Hero />
         <Categories categories={categories} />
         <FeaturedProducts products={featuredProducts} onOrder={openOrder} />
