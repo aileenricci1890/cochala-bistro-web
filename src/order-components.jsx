@@ -26,7 +26,7 @@ export function ProductModal({ product, quantity, onQuantityChange, onClose, onA
                 <div className="pm-qty-control">
                   <button type="button" aria-label="Restar una unidad" onClick={() => onQuantityChange(Math.max(1, quantity - 1))}>−</button>
                   <span aria-live="polite">{quantity}</span>
-                  <button type="button" aria-label="Sumar una unidad" onClick={() => onQuantityChange(quantity + 1)}>+</button>
+                  <button type="button" aria-label="Sumar una unidad" onClick={() => onQuantityChange(quantity + 1)} disabled={quantity >= 20}>+</button>
                 </div>
               </div>
               <button className="btn btn-primary pm-add-btn" type="button" onClick={() => onAdd(product, quantity)}>
@@ -54,15 +54,30 @@ export function CartDrawer({
   cart,
   productCatalog,
   total,
+  customerName,
+  phone,
   deliveryType,
   deliveryAddress,
+  comment,
+  privacyConsent,
   addressError,
   addressInputRef,
+  checkoutDisabled,
+  customerAuthenticated,
+  customerEmail,
+  checkoutBusy,
+  checkoutError,
+  checkoutResult,
   onClose,
+  onCustomerLogin,
+  onCustomerNameChange,
+  onPhoneChange,
   onQuantityChange,
   onRemove,
   onDeliveryChange,
   onAddressChange,
+  onCommentChange,
+  onPrivacyConsentChange,
   onCheckout,
 }) {
   return (
@@ -75,23 +90,32 @@ export function CartDrawer({
         </div>
 
         <div className="cart-items" aria-live="polite">
-          {cart.length === 0 ? (
+          {checkoutResult ? (
+            <div className="order-success" role="status">
+              <strong>Pedido #{checkoutResult.number} registrado</strong>
+              <span>Total confirmado por el servidor: Bs. {Number(checkoutResult.total).toFixed(2)}</span>
+              <a className="btn btn-whatsapp" href={checkoutResult.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                Continuar por WhatsApp
+              </a>
+            </div>
+          ) : cart.length === 0 ? (
             <p className="cart-empty">Tu carrito está vacío. ¡Agrega algo rico del menú!</p>
           ) : cart.map((item) => {
             const product = productCatalog.get(item.name)
-            if (!product) return null
             return (
               <article className="cart-line" key={item.name}>
-                <ImageWithFallback src={product.image} alt="" className="cart-line-image" />
+                <ImageWithFallback src={product?.image || ''} alt="" className="cart-line-image" />
                 <div className="cart-line-info">
                   <strong>{item.name}</strong>
-                  <span>{formatMoney(product.price)} c/u · Subtotal: {formatMoney(product.price * item.qty)}</span>
+                  {product
+                    ? <span>{formatMoney(product.price)} c/u · Subtotal: {formatMoney(product.price * item.qty)}</span>
+                    : <span>Producto ya no disponible. Retíralo para continuar.</span>}
                   <button className="cart-line-remove" type="button" onClick={() => onRemove(item.name)}>Quitar</button>
                 </div>
                 <div className="cart-line-qty" aria-label={`Cantidad de ${item.name}`}>
                   <button type="button" aria-label={`Quitar una unidad de ${item.name}`} onClick={() => onQuantityChange(item.name, -1)}>−</button>
                   <span>{item.qty}</span>
-                  <button type="button" aria-label={`Agregar una unidad de ${item.name}`} onClick={() => onQuantityChange(item.name, 1)}>+</button>
+                  <button type="button" aria-label={`Agregar una unidad de ${item.name}`} onClick={() => onQuantityChange(item.name, 1)} disabled={!product || item.qty >= 20}>+</button>
                 </div>
               </article>
             )
@@ -100,34 +124,76 @@ export function CartDrawer({
 
         <form className="cart-footer" onSubmit={onCheckout} noValidate>
           <div className="cart-total-row"><span>Total</span><strong>{formatMoney(total)}</strong></div>
-          <fieldset className="delivery-options">
-            <legend className="delivery-label">¿Cómo quieres tu pedido?</legend>
-            <label className="delivery-choice">
-              <input type="radio" name="deliveryType" value="recoger" checked={deliveryType === 'recoger'} onChange={() => onDeliveryChange('recoger')} />
-              Recoger en el local
-            </label>
-            <label className="delivery-choice">
-              <input type="radio" name="deliveryType" value="delivery" checked={deliveryType === 'delivery'} onChange={() => onDeliveryChange('delivery')} />
-              Delivery
-            </label>
-          </fieldset>
-          <label className="sr-only" htmlFor="delivery-address">Dirección para el delivery</label>
-          <input
-            ref={addressInputRef}
-            type="text"
-            id="delivery-address"
-            className={`delivery-address${deliveryType === 'delivery' ? ' show' : ''}`}
-            value={deliveryAddress}
-            onChange={(event) => onAddressChange(event.target.value)}
-            placeholder="Dirección para el delivery"
-            autoComplete="street-address"
-            aria-invalid={addressError}
-            aria-describedby={addressError ? 'delivery-error' : undefined}
-          />
-          {addressError && <p id="delivery-error" className="sr-only">Escribe tu dirección para el delivery.</p>}
-          <button className="btn btn-whatsapp cart-checkout-btn" type="submit" disabled={cart.length === 0}>
-            <Icon>chat</Icon> Pedir por WhatsApp
-          </button>
+          {!customerAuthenticated ? (
+            <div className="checkout-unavailable" role="status">
+              <p>Inicia sesión con tu correo para asociar el pedido a tu cuenta y consultarlo después.</p>
+              <button className="btn btn-primary" type="button" onClick={onCustomerLogin}>
+                Registrarme / iniciar sesión por correo
+              </button>
+            </div>
+          ) : (
+            <>
+              {customerEmail && <p className="checkout-account">Cuenta: {customerEmail}</p>}
+              <label className="cart-field">Nombre
+                <input
+                  type="text"
+                  value={customerName}
+                  onChange={(event) => onCustomerNameChange(event.target.value)}
+                  maxLength="160"
+                  autoComplete="name"
+                  required
+                />
+              </label>
+              <label className="cart-field">Teléfono de contacto
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(event) => onPhoneChange(event.target.value)}
+                  autoComplete="tel"
+                  required
+                />
+              </label>
+              <fieldset className="delivery-options">
+                <legend className="delivery-label">¿Cómo quieres tu pedido?</legend>
+                <label className="delivery-choice">
+                  <input type="radio" name="deliveryType" value="recoger" checked={deliveryType === 'recoger'} onChange={() => onDeliveryChange('recoger')} />
+                  Recoger en el local
+                </label>
+                <label className="delivery-choice">
+                  <input type="radio" name="deliveryType" value="delivery" checked={deliveryType === 'delivery'} onChange={() => onDeliveryChange('delivery')} />
+                  Delivery
+                </label>
+              </fieldset>
+              <label className="sr-only" htmlFor="delivery-address">Dirección para el delivery</label>
+              <input
+                ref={addressInputRef}
+                type="text"
+                id="delivery-address"
+                className={`delivery-address${deliveryType === 'delivery' ? ' show' : ''}`}
+                value={deliveryAddress}
+                onChange={(event) => onAddressChange(event.target.value)}
+                placeholder="Dirección para el delivery"
+                autoComplete="street-address"
+                aria-invalid={addressError}
+                aria-describedby={addressError ? 'delivery-error' : undefined}
+                maxLength="300"
+                required={deliveryType === 'delivery'}
+              />
+              {addressError && <p id="delivery-error" className="sr-only">Escribe tu dirección para el delivery.</p>}
+              <label className="cart-field">Comentario (opcional)
+                <textarea value={comment} onChange={(event) => onCommentChange(event.target.value)} maxLength="500" />
+              </label>
+              <label className="privacy-consent">
+                <input type="checkbox" checked={privacyConsent} onChange={(event) => onPrivacyConsentChange(event.target.checked)} required />
+                Acepto que mis datos se usen para gestionar el pedido y se incluyan en el mensaje de WhatsApp. No ingreses datos de pago.
+              </label>
+              {checkoutError && <p className="checkout-error" role="alert">{checkoutError}</p>}
+              <button className="btn btn-whatsapp cart-checkout-btn" type="submit" disabled={cart.length === 0 || checkoutDisabled || checkoutBusy || Boolean(checkoutResult)}>
+                <Icon>chat</Icon> {checkoutBusy ? 'Guardando pedido…' : 'Registrar pedido'}
+              </button>
+              {checkoutDisabled && <p className="checkout-unavailable">Los pedidos requieren que el catálogo remoto esté disponible.</p>}
+            </>
+          )}
         </form>
       </section>
     </aside>

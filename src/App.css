@@ -61,6 +61,7 @@ img { display: block; max-width: 100%; }
 .btn-light { background: white; border: 1px solid var(--border); }
 .btn-dark { background: var(--text); color: white; }
 .btn-whatsapp { background: #25d366; color: white; }
+.catalog-notice { position: relative; z-index: 1; margin: 90px auto 0; padding: 12px 24px; width: min(1180px, calc(100% - 48px)); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--muted); }
 
 /* ============ IMAGEN HERO ============ */
 .hero-image-wrap { width: min(460px, 100%); aspect-ratio: 1; position: relative; margin-left: auto; }

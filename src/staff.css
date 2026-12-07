@@ -1,0 +1,47 @@
+.staff-page { min-height: 100vh; padding-top: 120px; }
+.staff-page h1 { margin-bottom: 8px; font-size: clamp(32px, 5vw, 48px); text-transform: uppercase; }
+.staff-page h2 { margin: 32px 0 16px; font-size: 24px; text-transform: uppercase; }
+.staff-page h3 { font-size: 18px; }
+.staff-back { display: block; margin-bottom: 28px; padding: 0; background: transparent; color: var(--primary); font-weight: 700; }
+.staff-intro { margin-bottom: 24px; color: var(--muted); }
+.staff-login, .staff-product-form, .staff-card { padding: 22px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.staff-login { display: grid; gap: 14px; max-width: 440px; }
+.staff-login label, .staff-product-form label, .staff-edit-form label, .staff-order-actions label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.staff-login input, .staff-product-form input, .staff-product-form textarea, .staff-edit-form input, .staff-edit-form textarea, .staff-edit-form select, .staff-order-actions select {
+  width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: #fff; color: var(--text); font: 14px "Work Sans", sans-serif;
+}
+.staff-product-form textarea, .staff-edit-form textarea { min-height: 72px; resize: vertical; }
+.staff-login > p { color: var(--muted); font-size: 12px; }
+.staff-message { margin: 12px 0; padding: 12px 16px; border-radius: 12px; background: var(--soft); }
+.staff-message.error { color: var(--primary-dark); border: 1px solid var(--border); }
+.staff-toolbar, .staff-toolbar > div, .staff-order-heading, .staff-order-actions, .staff-product-list li, .staff-product-list li > div, .staff-form-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.staff-toolbar { margin: 20px 0; flex-wrap: wrap; }
+.staff-toolbar > div, .staff-product-list li > div, .staff-form-actions { flex-wrap: wrap; }
+.staff-order-list { display: grid; gap: 14px; }
+.staff-order { display: grid; gap: 12px; }
+.staff-order-heading h3 { color: var(--primary); }
+.staff-order-heading p, .staff-order p { color: var(--muted); font-size: 13px; }
+.staff-order ul { padding-left: 20px; font-size: 13px; }
+.staff-order details { border-top: 1px solid var(--border); padding-top: 10px; }
+.staff-order summary { cursor: pointer; color: var(--primary); font-weight: 700; }
+.staff-edit-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 14px; }
+.staff-edit-form label:last-of-type { grid-column: 1 / -1; }
+.staff-edit-form button { justify-self: start; }
+.staff-catalog { margin-top: 40px; }
+.staff-product-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.staff-product-form h3, .staff-product-form .staff-checkbox, .staff-form-actions { grid-column: 1 / -1; }
+.staff-product-form .staff-checkbox { display: flex; align-items: center; }
+.staff-product-form .staff-checkbox input { width: auto; }
+.staff-product-list { display: grid; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.staff-product-list li { padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); flex-wrap: wrap; }
+.staff-product-list .btn, .staff-toolbar .btn { padding: 9px 14px; }
+
+@media (max-width: 600px) {
+  .staff-page { padding-top: 96px; }
+  .staff-edit-form, .staff-product-form { grid-template-columns: 1fr; }
+  .staff-edit-form label:last-of-type, .staff-product-form h3, .staff-product-form .staff-checkbox, .staff-form-actions { grid-column: auto; }
+  .staff-order-actions { align-items: stretch; flex-direction: column; }
+}
