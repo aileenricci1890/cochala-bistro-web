@@ -1,42 +1,23 @@
 import { useState } from 'react'
 import Icon from './Icon'
 
-const wikimediaThumbnailWidths = [
-  { requested: 320, actual: 330 },
-  { requested: 400, actual: 500 },
-  { requested: 640, actual: 960 },
-  { requested: 1200, actual: 1280 },
-]
-
-function getWikimediaThumbnails(src) {
+function getOptimizedSource(src) {
   const prefix = 'https://commons.wikimedia.org/wiki/Special:FilePath/'
-  if (typeof src !== 'string' || !src.startsWith(prefix)) return null
+  if (typeof src !== 'string' || !src.startsWith(prefix)) return src
 
-  const originalUrl = new URL(src)
-  const thumbnailUrl = (requestedWidth) => {
-    const url = new URL(originalUrl)
-    url.searchParams.set('width', requestedWidth)
-    return url.href
-  }
-
-  return {
-    src: thumbnailUrl(400),
-    srcSet: wikimediaThumbnailWidths
-      .map(({ requested, actual }) => `${thumbnailUrl(requested)} ${actual}w`)
-      .join(', '),
-  }
+  const url = new URL(src)
+  url.searchParams.set('width', 400)
+  return url.href
 }
 
 export default function ImageWithFallback({
   src,
   alt,
   className = '',
-  sizes = '100vw',
   loading = 'lazy',
   fetchPriority = 'auto',
 }) {
   const [failed, setFailed] = useState(false)
-  const optimizedImage = getWikimediaThumbnails(src)
 
   return (
     <div className={`image-frame ${className}`}>
@@ -47,9 +28,7 @@ export default function ImageWithFallback({
         </div>
       ) : (
         <img
-          src={optimizedImage?.src || src}
-          srcSet={optimizedImage?.srcSet}
-          sizes={optimizedImage ? sizes : undefined}
+          src={getOptimizedSource(src)}
           alt={alt}
           loading={loading}
           fetchPriority={fetchPriority}

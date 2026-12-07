@@ -32,12 +32,7 @@ export default function Carousel({ label, slides }) {
       <div className="carousel-track" style={{ transform: `translateX(-${activeIndex * 100}%)` }}>
         {slides.map((slide) => (
           <div className="carousel-slide" key={slide.caption}>
-            <ImageWithFallback
-              src={slide.image}
-              alt={slide.caption}
-              className="carousel-image"
-              sizes="(max-width: 600px) calc(100vw - 30px), (max-width: 900px) calc(100vw - 48px), 580px"
-            />
+            <ImageWithFallback src={slide.image} alt={slide.caption} className="carousel-image" />
             <span className="slide-caption">{slide.caption}</span>
           </div>
         ))}
