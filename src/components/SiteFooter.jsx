@@ -5,7 +5,7 @@ export default function SiteFooter() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <a href="#inicio" className="brand footer-brand">
+          <a href="#inicio" className="brand footer-brand" aria-label="Cochala Bistro, inicio">
             <img src={logo} alt="" />
             <span>Cochala Bistro</span>
           </a>
