@@ -49,3 +49,10 @@ No hay un script de pruebas configurado. La migración remota, el registro por c
 ## Despliegue
 
 El workflow de GitHub Actions publica automáticamente en GitHub Pages al subir cambios a `master`. El sitio se sirve desde `/cochala-bistro-web/`; el workflow crea `404.html` para que Pages cargue la SPA en URLs internas directas. Para probar localmente, ejecuta `npm run build` y `npm run preview`.
+
+Para conectar el catálogo, los pedidos y el acceso por correo en Pages, configura en **Settings → Secrets and variables → Actions**:
+
+- La variable de repositorio `VITE_SUPABASE_URL` con la URL del proyecto Supabase.
+- El secreto de repositorio `VITE_SUPABASE_PUBLISHABLE_KEY` con su clave publishable, disponible en **Project Settings → API Keys** de Supabase.
+
+No uses `service_role` ni una clave secreta. Sin estos dos valores Pages conserva el catálogo de muestra, pero no puede registrar pedidos ni iniciar sesión. Tras configurarlos, vuelve a ejecutar el workflow **Deploy to GitHub Pages**.
