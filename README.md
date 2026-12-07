@@ -50,6 +50,8 @@ No hay un script de pruebas configurado. La migración remota, el registro por c
 
 El workflow de GitHub Actions publica automáticamente en GitHub Pages al subir cambios a `master`. El sitio se sirve desde `/cochala-bistro-web/`; el workflow crea `404.html` para que Pages cargue la SPA en URLs internas directas. Para probar localmente, ejecuta `npm run build` y `npm run preview`.
 
+Netlify puede publicar el mismo repositorio automáticamente desde GitHub. Su configuración está en `netlify.toml` (build `npm run build`, carpeta `dist`) y `public/_redirects` mantiene disponibles las rutas de la SPA, incluido `/mis-pedidos`. En **Site configuration → Environment variables**, configura `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY` con los valores del proyecto Supabase. No uses `service_role` ni una clave secreta. Luego agrega `https://<nombre-del-sitio>.netlify.app/mis-pedidos` a **Supabase → Authentication → URL Configuration → Redirect URLs** para que los enlaces de acceso regresen a Netlify.
+
 Para conectar el catálogo, los pedidos y el acceso por correo en Pages, configura en **Settings → Secrets and variables → Actions**:
 
 - La variable de repositorio `VITE_SUPABASE_URL` con la URL del proyecto Supabase.
