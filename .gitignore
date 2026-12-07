@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +28,9 @@ dist-ssr
 
 # Project documentation drafts
 .docs/
+!.docs/
+.docs/*
+!.docs/supabase-integration/
+.docs/supabase-integration/*
+!.docs/supabase-integration/ANALISIS.md
+!.docs/supabase-integration/CHECKLIST.md

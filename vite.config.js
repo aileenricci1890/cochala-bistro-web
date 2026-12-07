@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
-  base: '/cochala-bistro-web/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/cochala-bistro-web/' : '/',
   plugins: [react()],
-})
+}))
