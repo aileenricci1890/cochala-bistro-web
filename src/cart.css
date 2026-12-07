@@ -71,7 +71,7 @@
 }
 .pm-close {
   position: absolute; top: 10px; right: 10px;
-  width: 34px; height: 34px;
+  width: 44px; height: 44px;
   border-radius: 50%;
   background: rgba(0, 27, 60, .55);
   color: #fff;
@@ -96,7 +96,7 @@
 .pm-qty > span { font-weight: 600; }
 .pm-qty-control { display: flex; align-items: center; gap: 14px; background: var(--soft); border-radius: 999px; padding: 4px 6px; }
 .pm-qty-control button {
-  width: 30px; height: 30px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   background: var(--primary); color: #fff;
   font-size: 1.1rem;
   display: flex; align-items: center; justify-content: center;
@@ -127,7 +127,7 @@
   color: #fff;
 }
 .cart-header h3 { display: flex; align-items: center; gap: 8px; font: 800 17px "Plus Jakarta Sans", sans-serif; text-transform: uppercase; }
-.cart-close { background: none; color: #fff; font-size: 1.5rem; line-height: 1; }
+.cart-close { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; background: none; color: #fff; font-size: 1.5rem; line-height: 1; }
 .cart-items { flex: 1; overflow-y: auto; padding: 16px 22px; }
 .cart-empty { color: var(--muted); text-align: center; margin-top: 40px; }
 .cart-line { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -136,8 +136,8 @@
 .cart-line-info strong { display: block; font: 700 14px "Plus Jakarta Sans", sans-serif; color: var(--text); }
 .cart-line-info span { font-size: 12.5px; color: var(--muted); }
 .cart-line-qty { display: flex; align-items: center; gap: 8px; }
-.cart-line-qty button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: .9rem; line-height: 1; }
-.cart-line-remove { background: none; color: var(--primary); font-size: 11.5px; text-decoration: underline; }
+.cart-line-qty button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: .9rem; line-height: 1; }
+.cart-line-remove { min-height: 44px; display: inline-flex; align-items: center; background: none; color: var(--primary); font-size: 11.5px; text-decoration: underline; }
 .cart-footer { padding: 18px 22px 22px; border-top: 1px solid var(--border); max-height: 72vh; overflow-y: auto; }
 .cart-total-row { display: flex; justify-content: space-between; align-items: center; font: 800 19px "Plus Jakarta Sans", sans-serif; margin-bottom: 16px; text-transform: uppercase; }
 .cart-total-row strong { color: var(--primary); }

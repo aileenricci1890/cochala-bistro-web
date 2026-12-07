@@ -21,6 +21,8 @@ export default function Hero() {
             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdf6hBJkWqggSkEPhd0JE9tW8vvNpjhIRo4JhoOYq1OsqgCKffZ1xlbGntPD25Qf24fOr1nWtUHgCcgV8d6aAmAPVxY-iVlFUelBRSlNoOnXpR_frGUHrZGrRJXSa7u5H7v-QByTj73luX9O5ama7JdIPsnTtguy7wnhALP032vYzROaFusnrKm9EfLPyC6SNS0XBjdFHiDQ6ZDA-65uaLSwbccF2QSG2If2AuWOV8iv8cz6T8gDlsvg"
             alt="Pique Macho, plato estrella de Cochala Bistro"
             className="hero-food"
+            loading="eager"
+            fetchPriority="high"
           />
           <div className="hero-badge">
             <Icon>local_fire_department</Icon>

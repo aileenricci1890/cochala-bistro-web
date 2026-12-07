@@ -14,7 +14,12 @@ export default function FlavorCard({ product }) {
     >
       <span className="flavor-card-inner">
         <span className="flavor-card-front">
-          <ImageWithFallback src={product.image} alt="" className="flavor-image" />
+          <ImageWithFallback
+            src={product.image}
+            alt=""
+            className="flavor-image"
+            sizes="(max-width: 600px) calc(100vw - 30px), (max-width: 900px) calc(50vw - 36px), 377px"
+          />
           <span className="flavor-name">{product.name}</span>
           <span className="flavor-hint">Toca para conocer su historia</span>
         </span>

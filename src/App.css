@@ -37,10 +37,10 @@ img { display: block; max-width: 100%; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--primary); font-weight: 800; }
 .brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 50%; }
 .nav { display: flex; align-items: center; gap: 22px; }
-.nav-link { font-size: 12px; font-weight: 700; letter-spacing: .08em; transition: .2s; white-space: nowrap; }
+.nav-link { display: flex; align-items: center; min-height: 44px; font-size: 12px; font-weight: 700; letter-spacing: .08em; transition: .2s; white-space: nowrap; }
 .nav-link:hover, .nav-link.active { color: var(--primary); }
-.nav-order { background: var(--primary); color: white; padding: 12px 20px; border-radius: 999px; font: 700 12px "Plus Jakarta Sans"; white-space: nowrap; }
-.menu-toggle { display: none; background: transparent; color: var(--text); }
+.nav-order { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: var(--primary); color: white; padding: 12px 20px; border-radius: 999px; font: 700 12px "Plus Jakarta Sans"; white-space: nowrap; }
+.menu-toggle { display: none; width: 44px; height: 44px; background: transparent; color: var(--text); }
 
 /* ============ HERO ============ */
 .hero { min-height: 720px; padding-top: 150px; position: relative; overflow: hidden; background: #f5f4f8; }
@@ -60,7 +60,7 @@ img { display: block; max-width: 100%; }
 .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 25px rgba(183,16,42,.25); }
 .btn-light { background: white; border: 1px solid var(--border); }
 .btn-dark { background: var(--text); color: white; }
-.btn-whatsapp { background: #25d366; color: white; }
+.btn-whatsapp { background: #25d366; color: var(--text); }
 .catalog-notice { position: relative; z-index: 1; margin: 90px auto 0; padding: 12px 24px; width: min(1180px, calc(100% - 48px)); border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--muted); }
 
 /* ============ IMAGEN HERO ============ */
@@ -98,16 +98,16 @@ img { display: block; max-width: 100%; }
 .product-info p, .menu-card p { color: var(--muted); font-size: 14px; }
 .product-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
 .product-bottom strong, .menu-card strong { color: var(--primary); font: 800 22px "Plus Jakarta Sans"; }
-.add-btn { width: 42px; height: 42px; border-radius: 50%; background: var(--primary); color: white; font-size: 25px; transition: .2s; }
+.add-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: white; font-size: 25px; transition: .2s; }
 .add-btn:hover { transform: scale(1.08); }
 
 .filter-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 35px; }
-.filter-btn { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: white; font: 700 12px "Plus Jakarta Sans"; }
+.filter-btn { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--border); background: white; font: 700 12px "Plus Jakarta Sans"; }
 .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
 
 .menu-card { padding-bottom: 20px; display: flex; flex-direction: column; }
 .menu-card > div:not(.menu-placeholder) { padding: 20px 20px 0; flex: 1; }
-.menu-card .order-btn { align-self: flex-start; margin: 18px 20px 0; padding: 9px 18px; border: 2px solid var(--text); border-radius: 999px; background: transparent; font: 700 11px "Plus Jakarta Sans"; }
+.menu-card .order-btn { align-self: flex-start; min-height: 44px; margin: 18px 20px 0; padding: 9px 18px; border: 2px solid var(--text); border-radius: 999px; background: transparent; font: 700 11px "Plus Jakarta Sans"; }
 .menu-card .order-btn:hover { background: var(--text); color: white; }
 .menu-placeholder { height: 245px; display: grid; place-items: center; background: linear-gradient(135deg, #dce5d9, #d5e3ff); color: var(--teal); }
 .menu-placeholder span { font-size: 70px; }
@@ -138,7 +138,7 @@ img { display: block; max-width: 100%; }
 .promo-card p { max-width: 500px; margin-bottom: 18px; }
 .promo-price { display: flex; gap: 15px; align-items: baseline; margin-bottom: 25px; }
 .promo-price strong { font-size: 38px; }
-.promo-price del { opacity: .7; }
+.promo-price del { opacity: 1; }
 
 /* ============ SOBRE NOSOTROS ============ */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
@@ -154,13 +154,15 @@ img { display: block; max-width: 100%; }
 .carousel-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: linear-gradient(135deg, #dce5d9, #d5e3ff); color: var(--teal); }
 .carousel-placeholder span { font-size: 56px; }
 .carousel-placeholder p { font: 700 14px "Plus Jakarta Sans"; text-transform: uppercase; letter-spacing: .06em; }
-.carousel-prev, .carousel-next { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; font-size: 20px; color: var(--text); transition: .2s; }
+.carousel-prev, .carousel-next { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.85); display: grid; place-items: center; font-size: 20px; color: var(--text); transition: .2s; }
 .carousel-prev:hover, .carousel-next:hover { background: white; }
 .carousel-prev { left: 14px; }
 .carousel-next { right: 14px; }
-.carousel-dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
-.carousel-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.6); padding: 0; }
-.carousel-dot.active { background: white; width: 20px; border-radius: 4px; transition: .2s; }
+.carousel-dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 4px; }
+.carousel-dot { display: grid; flex: 0 0 28px; place-items: center; width: 28px; height: 28px; border-radius: 4px; background: transparent; padding: 0; }
+.carousel-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.75); }
+.carousel-dot.active { background: transparent; width: 28px; border-radius: 4px; }
+.carousel-dot.active::before { width: 20px; height: 8px; border-radius: 4px; background: white; transition: .2s; }
 
 /* ============ CÓMO FUNCIONA ============ */
 .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 50px; text-align: center; }
@@ -204,7 +206,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .nav { position: fixed; top: 80px; left: 0; right: 0; background: var(--cream); padding: 25px; flex-direction: column; align-items: flex-start; transform: translateY(-150%); transition: .3s; box-shadow: var(--shadow); }
   .nav.open { transform: translateY(0); }
-  .menu-toggle { display: block; margin-left: auto; }
+  .menu-toggle { display: grid; place-items: center; margin-left: auto; }
   .nav-order { display: none; }
   .hero-content, .about-grid, .city-grid { grid-template-columns: 1fr; }
   .hero-image-wrap { margin: 20px auto 0; max-width: 390px; }
